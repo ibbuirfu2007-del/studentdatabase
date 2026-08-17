@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Search — Student Records{% endblock %}
+
+{% block content %}
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Search students</h1>
+    <p class="text-sm text-slate-500 mt-1">Look up a record by name or department.</p>
+  </div>
+
+  <form method="POST" action="{{ url_for('search') }}" class="flex gap-3 mb-6">
+    <div class="relative flex-1 max-w-md">
+      <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      <input type="text" name="keyword" required placeholder="Search by name or department…"
+             class="w-full rounded-lg border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+    </div>
+    <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition">
+      Search
+    </button>
+  </form>
+
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    {% if students %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-slate-200 bg-slate-50/60">
+          <th class="text-left font-semibold text-slate-500 text-xs uppercase tracking-wider px-6 py-3">Student</th>
+          <th class="text-left font-semibold text-slate-500 text-xs uppercase tracking-wider px-6 py-3">Department</th>
+          <th class="text-left font-semibold text-slate-500 text-xs uppercase tracking-wider px-6 py-3">Age</th>
+          <th class="px-6 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for s in students %}
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-xs font-semibold shrink-0">
+                {{ s[1][0]|upper }}
+              </div>
+              <div class="min-w-0">
+                <div class="font-medium text-slate-900 truncate">{{ s[1] }}</div>
+                <div class="text-xs text-slate-400">ID #{{ s[0] }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4">
+            <span class="inline-flex items-center rounded-full bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1">{{ s[2] }}</span>
+          </td>
+          <td class="px-6 py-4 text-slate-600">{{ s[3] }}</td>
+          <td class="px-6 py-4 text-right">
+            <a href="{{ url_for('edit', id=s[0]) }}"
+               class="inline-flex items-center rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
+              Edit
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="text-center py-16 px-6">
+      <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      </div>
+      <h3 class="text-sm font-semibold text-slate-900">No results</h3>
+      <p class="text-sm text-slate-500 mt-1">Try a different name or department above.</p>
+    </div>
+    {% endif %}
+  </div>
+{% endblock %}
